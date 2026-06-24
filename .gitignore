@@ -1,0 +1,9 @@
+.DS_Store
+proxmox-jobs.sqlite3
+
+# Secrets — the real pre-shared key lives only here, never in git
+secrets.env
+
+# Deploy artifacts — rendered configs that contain the substituted PSK in cleartext
+/tmp/*-deploy.md
+*-deploy.md
