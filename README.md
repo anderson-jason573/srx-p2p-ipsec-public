@@ -190,13 +190,12 @@ On the hub, `show security nat source rule all` shows the internet flows transla
 while spoke-to-spoke flows match the `VPN → VPN` policy with no translation. See
 design doc §9 for the full procedure.
 
-> **Heads-up — the `0.0.0.0/0` routing caveat.** vSRX ships a default route via
-> `fxp0` for out-of-band management; a second `0.0.0.0/0` (into the tunnel on a
-> spoke, or toward the WAN on the hub) ECMPs with it — traffic leaks out `fxp0` and
-> NAT never applies. In production you'd put `fxp0` in its own management
-> routing-instance. This lab instead uses specific routes (`10.100.100.1/32` and
-> `192.168.0.0/16`) so they stay more-specific than the management default and NAT
-> works. See design doc §6.
+> **Heads-up — the `0.0.0.0/0` routing caveat.** If your vSRX already has a
+> default route via `fxp0` for management, the `0.0.0.0/0` in these configs (into the
+> tunnel on a spoke, or toward the WAN on the hub) ECMPs with it — traffic leaks out
+> `fxp0` and NAT never applies. In production, put `fxp0` in its own management
+> routing-instance. For a lab, use the specific routes instead (`10.100.100.1/32`, plus
+> `192.168.0.0/16` on the spokes). They are in each config, commented out. See design doc §6.
 
 ---
 
